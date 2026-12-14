@@ -30,7 +30,7 @@ uv run --frozen local-image-gen client-config codex
 
 ### MCPB 安装包
 
-运行打包脚本后，在 Claude Desktop 的桌面扩展管理中选择安装 `dist/local-image-gen-0.3.2.mcpb`。本包采用 `manifest_version: 0.4`、`server.type: uv`，由支持此格式的宿主管理 Python 依赖。旧版或受组织策略限制时使用手动配置。
+运行打包脚本后，在 Claude Desktop 的桌面扩展管理中选择安装 `dist/local-image-gen-0.1.1.mcpb`。本包采用 `manifest_version: 0.4`、`server.type: uv`，由支持此格式的宿主管理 Python 依赖。旧版或受组织策略限制时使用手动配置。
 
 不要同时安装 MCPB 和手动添加同一服务，避免出现两套同名工具、不同进程的 job ID 混用。首次安装可能需要网络下载依赖，不能承诺离线一键安装。
 
@@ -129,7 +129,7 @@ uv run --frozen local-image-gen client-config zhipu --remote-url https://HOST/mc
 
 ### 本地插件市场
 
-项目的 `.codex-plugin/plugin.json`、`.mcp.json` 和 `skills/` 共同组成插件。发行包 `dist/local-image-gen-0.3.2-codex.zip` 保留两个 Skills，声明本地执行。实测 Codex CLI 0.177.1 在本地市场安装后把 `cwd = "."` 解析到插件安装目录，`uv run --isolated --project . --frozen --no-dev` 因此不依赖聊天工作目录。该版本在此流程中会原样传递 `${PLUGIN_ROOT}`，不能依靠它定位文件。
+项目的 `.codex-plugin/plugin.json`、`.mcp.json` 和 `skills/` 共同组成插件。发行包 `dist/local-image-gen-0.1.1-codex.zip` 保留两个 Skills，声明本地执行。实测 Codex CLI 0.177.1 在本地市场安装后把 `cwd = "."` 解析到插件安装目录，`uv run --isolated --project . --frozen --no-dev` 因此不依赖聊天工作目录。该版本在此流程中会原样传递 `${PLUGIN_ROOT}`，不能依靠它定位文件。
 
 在项目根目录中选择一种方式创建新市场目录。命令需要当前源码对应的 ZIP，并拒绝覆盖已有目录。以下为 macOS / Linux 示例，Windows 请使用 `.venv\Scripts\python.exe`。
 

@@ -14,9 +14,9 @@ from platformdirs import user_config_path
 
 from .errors import ImageGenError
 
-DEFAULT_MODEL = "gpt-image-2"
-_DEFAULT_DIR = os.path.join("~", "Pictures", "DimenMedia")
-_OLD_DEFAULT_DIR = os.path.join("~", "Pictures", "LocalImageGen")
+DEFAULT_MODEL = "gpt-image-2.6-sunburst"
+_DEFAULT_DIR = os.path.join("~", "Dimen", "DimenMedia")
+_OLD_PICTURES_DIR = os.path.join("~", "Pictures")
 KEYS = {
     "IMAGE_API_BASE",
     "IMAGE_API_KEY",
@@ -207,12 +207,12 @@ def load_settings() -> Settings:
     output_dir = value("IMAGE_OUTPUT_DIR")
     # Older setup forms persisted the prefilled default. Do not rewrite the file
     # or substitute similarly named custom paths and explicit environment overrides.
-    if (
-        output_dir
-        and "IMAGE_OUTPUT_DIR" not in os.environ
-        and output_dir in (_OLD_DEFAULT_DIR, os.path.expanduser(_OLD_DEFAULT_DIR))
-    ):
-        output_dir = ""
+    if output_dir and "IMAGE_OUTPUT_DIR" not in os.environ:
+        parent, folder = os.path.split(output_dir)
+        if folder in ("DimenMedia", "LocalImageGen") and (
+            parent == _OLD_PICTURES_DIR or parent == os.path.expanduser(_OLD_PICTURES_DIR)
+        ):
+            output_dir = ""
     return Settings(
         api_base=base,
         api_key=key.strip(),

@@ -49,7 +49,8 @@ uv run --frozen local-image-gen client-config kimi-cli
 基础请求字段仍是 `prompt`、`n`、`model`、`size`、`quality`、`style`、`background`、`response_format`、`output_dir`、`extra_parameters`。新增 `preview`，默认返回第一张图片的小尺寸预览；原图均保存到磁盘。客户端是否显示图片由其能力决定，文本路径始终保留。
 
 - `n` 为 1–10；prompt 最多 10,000 字符。
-- `output_dir` 必须是绝对路径或 `~` 路径。默认保存到 `~/Pictures/DimenMedia`。旧配置中保存的原默认路径 `~/Pictures/LocalImageGen` 会按新默认路径读取，已有图片留在原处。其他自定义目录、环境变量和请求指定的目录保持不变。
+- 默认模型为 `gpt-image-2.6-sunburst`。请确认服务商支持该模型。已保存的模型、环境变量和单次请求中指定的模型优先生效。
+- `output_dir` 必须是绝对路径或 `~` 路径。默认保存到 `~/Dimen/DimenMedia`。旧配置中的 `~/Pictures/DimenMedia` 和 `~/Pictures/LocalImageGen` 会按新默认路径读取，已有图片留在原处。其他自定义目录、环境变量和请求指定的目录保持不变。
 - `response_format` 不再无条件发送，避免提供商不接受该字段；只在用户/配置显式设置时发送。
 - `extra_parameters` 不能覆盖本地请求字段（model、prompt、n、size、quality、style、background、response_format、output_dir、preview），可传入提供商支持的 `output_format` 等字段。
 - 任务属于启动它的 MCP 进程，不在多个客户端之间共享。每进程同时最多执行两个生图请求（同步和后台任务共享限制）；完成任务保留最多 24 小时/100 条。退出服务会丢失任务状态，但已保存的图片不会删除。

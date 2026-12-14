@@ -1,6 +1,6 @@
 {
   "name": "local-image-gen",
-  "version": "0.3.2",
+  "version": "0.1.1",
   "requires_local_executor": true,
   "description": "Universal MCP image generation for local desktop and remote MCP clients; the Codex plugin is one supported integration.",
   "author": {
