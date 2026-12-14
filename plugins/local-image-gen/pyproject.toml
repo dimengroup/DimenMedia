@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "local-image-gen"
+version = "0.3.2"
+description = "Client-independent local MCP image generation with a private browser setup page"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=2.2,<3",
+  "Pillow>=11.3,<13",
+  "platformdirs>=4,<5",
+]
+
+[project.scripts]
+local-image-gen = "local_image_gen.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "build>=1,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/local_image_gen"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src", "tests", "scripts", "docs", "server", "skills", ".codex-plugin",
+  ".mcp.json", ".mcpbignore", ".python-version", "manifest.json",
+  "pyproject.toml", "uv.lock", "README.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

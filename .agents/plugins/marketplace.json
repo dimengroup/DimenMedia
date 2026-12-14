@@ -1,0 +1,20 @@
+{
+  "name": "dimenmedia",
+  "interface": {
+    "displayName": "DimenMedia"
+  },
+  "plugins": [
+    {
+      "name": "local-image-gen",
+      "source": {
+        "source": "local",
+        "path": "./plugins/local-image-gen"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

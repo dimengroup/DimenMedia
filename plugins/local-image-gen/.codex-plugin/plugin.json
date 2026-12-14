@@ -1,0 +1,26 @@
+{
+  "name": "local-image-gen",
+  "version": "0.3.2",
+  "requires_local_executor": true,
+  "description": "Universal MCP image generation for local desktop and remote MCP clients; the Codex plugin is one supported integration.",
+  "author": {
+    "name": "DimenMedia"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DimenMedia",
+    "shortDescription": "Generate images directly from your computer.",
+    "longDescription": "An MCP image service shared across desktop clients and remote MCP-capable clients. Configure your own API in a private local browser page; no author relay.",
+    "developerName": "DimenMedia",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "defaultPrompt": [
+      "设置生图服务（打开设置页）",
+      "生成一张图片并保存到当前项目。",
+      "创建三张图片变体。"
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

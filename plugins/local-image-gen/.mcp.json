@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "local-image-gen": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--isolated",
+        "--project",
+        ".",
+        "--frozen",
+        "--no-dev",
+        "local-image-gen",
+        "serve"
+      ],
+      "cwd": ".",
+      "tool_timeout_sec": 900,
+      "env_vars": [
+        "IMAGE_API_BASE",
+        "IMAGE_API_ENDPOINT",
+        "IMAGE_API_KEY",
+        "ORIGIN_API_KEY",
+        "IMAGE_MODEL",
+        "IMAGE_RESPONSE_FORMAT",
+        "IMAGE_CONFIG_FILE",
+        "IMAGE_OUTPUT_DIR",
+        "CODEX_HOME",
+        "IMAGE_CONFIG_DIR",
+        "UV_OFFLINE",
+        "UV_CACHE_DIR",
+        "UV_PYTHON_INSTALL_DIR",
+        "UV_PYTHON_DOWNLOADS",
+        "UV_NO_CONFIG"
+      ],
+      "startup_timeout_sec": 120
+    }
+  }
+}
