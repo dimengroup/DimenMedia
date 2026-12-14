@@ -1,7 +1,7 @@
 {
   "name": "dimenmedia",
   "interface": {
-    "displayName": "DimenMedia"
+    "displayName": "Dimen"
   },
   "plugins": [
     {
